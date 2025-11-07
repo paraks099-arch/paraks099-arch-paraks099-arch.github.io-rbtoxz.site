@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBTools Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/bebas-neue" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/bebas-neue');
+        
+        :root {
+            --primary-blue: #2563eb;
+            --primary-gray: #6b7280;
+            --light-bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary-blue), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .login-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary-blue), #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+        
+        /* Header Navigation */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .nav-tab {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tab-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary-blue), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tab-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .tab-subtitle {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1em;
+            color: var(--primary-gray);
+            letter-spacing: 1px;
+        }
+        
+        /* Table Section */
+        .table-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow-x: auto;
+        }
+        
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .section-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2em;
+            color: var(--text-dark);
+            letter-spacing: 2px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, var(--primary-blue), #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+        
+        .cookies-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 600px;
+        }
+        
+        .cookies-table th {
+            background: linear-gradient(45deg, var(--primary-blue), #7c3aed);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .cookies-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.9em;
+        }
+        
+        .cookies-table tr:hover {
+            background: #f3f4f6;
+        }
+        
+        .cookie-value {
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .page-btn {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .page-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .page-info {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9em;
+        }
+        
+        /* Webhook Section */
+        .webhook-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .webhook-url {
+            background: #f1f5f9;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            margin: 15px 0;
+            border: 2px dashed #cbd5e1;
+            word-break: break-all;
+            font-size: 0.9em;
+        }
+        
+        .copy-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-form">
+            <div class="login-title">RBTools PANEL</div>
+            <p style="color: var(--text-light); margin-bottom: 30px;">Enter your credentials to access the dashboard</p>
+            
+            <input type="text" class="login-input" id="loginUsername" placeholder="Username">
+            <input type="password" class="login-input" id="loginPassword" placeholder="Password">
+            <button class="login-btn" onclick="login()">LOGIN</button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard container" id="dashboard">
+        <!-- Header with Stats -->
+        <div class="header">
+            <div class="nav-tabs">
+                <div class="nav-tab">
+                    <div class="tab-title">TOTAL LOGS</div>
+                    <div class="tab-value" id="totalLogs">0</div>
+                    <div class="tab-subtitle">ALL TIME</div>
+                </div>
+                
+                <div class="nav-tab">
+                    <div class="tab-title">NEW LOGS</div>
+                    <div class="tab-value" id="todayLogs">0</div>
+                    <div class="tab-subtitle">TODAY</div>
+                </div>
+                
+                <div class="nav-tab">
+                    <div class="tab-title">PANEL #1</div>
+                    <div class="tab-value">✓</div>
+                    <div class="tab-subtitle">ACTIVE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cookies Table -->
+        <div class="table-section">
+            <div class="section-header">
+                <div class="section-title">CAPTURED DATA</div>
+                <div class="button-group">
+                    <button class="download-btn" onclick="downloadData()">DOWNLOAD ALL</button>
+                    <button class="logout-btn" onclick="logout()">LOGOUT</button>
+                </div>
+            </div>
+            
+            <table class="cookies-table">
+                <thead>
+                    <tr>
+                        <th>Log ID</th>
+                        <th>Tool Used</th>
+                        <th>User Agent</th>
+                        <th>Form Data</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTable">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                <button class="page-btn" onclick="changePage(-1)">← Previous</button>
+                <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
+                <button class="page-btn" onclick="changePage(1)">Next →</button>
+            </div>
+        </div>
+
+        <!-- Webhook Section -->
+        <div class="webhook-section">
+            <div class="section-title">YOUR WEBHOOK</div>
+            <div class="webhook-url" id="webhookUrl">/wh_rbtoxz_passive3913</div>
+            <button class="copy-btn" onclick="copyWebhook()">COPY WEBHOOK</button>
+            <p style="margin-top: 15px; color: var(--text-light); font-size: 0.9em;">
+                Use this webhook in the Support section of RBL Tools
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // User database
+        const users = {
+            'rbtoxz.site': {
+                password: 'passive3913',
+                data: []
+            }
+        };
+
+        let currentUser = null;
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('rbtools_panel_data');
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (users['rbtoxz.site']) {
+                    users['rbtoxz.site'].data = data;
+                }
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            if (users['rbtoxz.site']) {
+                localStorage.setItem('rbtools_panel_data', JSON.stringify(users['rbtoxz.site'].data));
+            }
+        }
+
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = username;
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                updateDashboard();
+            } else {
+                alert('Invalid credentials!');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function updateDashboard() {
+            if (!currentUser) return;
+            
+            const userData = users[currentUser].data;
+            
+            // Update stats
+            document.getElementById('totalLogs').textContent = userData.length;
+            
+            const today = new Date().toDateString();
+            const todayCount = userData.filter(item => 
+                new Date(item.timestamp).toDateString() === today
+            ).length;
+            document.getElementById('todayLogs').textContent = todayCount;
+            
+            // Update table
+            renderTable();
+        }
+
+        function renderTable() {
+            if (!currentUser) return;
+            
+            const tbody = document.getElementById('dataTable');
+            tbody.innerHTML = '';
+
+            const userData = users[currentUser].data;
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = userData.slice(startIndex, endIndex);
+
+            if (pageData.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="5" style="text-align: center; color: var(--text-light);">No data received yet. Use the webhook in RBL Tools.</td>`;
+                tbody.appendChild(tr);
+            } else {
+                pageData.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${item.id}</td>
+                        <td><strong>${item.tool}</strong></td>
+                        <td title="${item.userAgent}">${item.userAgent.substring(0, 30)}...</td>
+                        <td><span class="cookie-value" title="${JSON.stringify(item.formData)}">${JSON.stringify(item.formData).substring(0, 30)}...</span></td>
+                        <td>${new Date(item.timestamp).toLocaleString()}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            if (!currentUser) return;
+            
+            const totalPages = Math.ceil(users[currentUser].data.length / itemsPerPage);
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+        }
+
+        function changePage(direction) {
+            if (!currentUser) return;
+            
+            const totalPages = Math.ceil(users[currentUser].data.length / itemsPerPage);
+            currentPage += direction;
+            
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            
+            renderTable();
+        }
+
+        function downloadData() {
+            if (!currentUser) return;
+            
+            const content = users[currentUser].data.map(item => 
+                `ID: ${item.id}\nTool: ${item.tool}\nUser Agent: ${item.userAgent}\nData: ${JSON.stringify(item.formData)}\nTime: ${item.timestamp}\n${'-'.repeat(50)}`
+            ).join('\n');
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rbtools_data_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyWebhook() {
+            const webhook = document.getElementById('webhookUrl').textContent;
+            navigator.clipboard.writeText(webhook).then(() => {
+                alert('Webhook copied to clipboard!');
+            });
+        }
+
+        // Handle incoming webhook data
+        function handleWebhookData(data) {
+            if (!users['rbtoxz.site']) return;
+            
+            data.id = Date.now().toString();
+            data.timestamp = new Date().toISOString();
+            
+            users['rbtoxz.site'].data.unshift(data);
+            saveData();
+            
+            if (currentUser === 'rbtoxz.site') {
+                updateDashboard();
+            }
+        }
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
